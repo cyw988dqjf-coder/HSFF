@@ -17,12 +17,12 @@ function valueOf(id) {
 }
 
 function openEnquiry({
-    intro = "I'd like to reach out to the health squad for some more information.",
+    intro = "I'd like to reach out to the Health Crew for some more information.",
     name = '',
     email = null,            // null = don't include an Email line
     organisation = '',
     closing = 'Tell us some more about your enquiry:',
-    subject = 'Health Squad Enquiry'   // ← default subject
+    subject = 'Health Crew Enquiry'   // ← default subject
 } = {}) {
     const lines = [intro, '', `Name: ${name}`, ''];
     if (email !== null) lines.push(`Email: ${email}`, '');
@@ -75,11 +75,9 @@ setHTML('footer', `
 
         <div class="footer-text">
             <p class="footer-strong">Healthy Starts for Schools &bull; Led by Karen Storey</p>
-            <p>
-                &bull;
+            <p>                
                 <a href="privacy.html">Privacy Policy</a> &bull;
-                <a href="#" id="contact-footer-link">Contact</a>
-                &bull;
+                <a href="#" id="contact-footer-link">Contact</a>                
             </p>
             <p class="footer-copy">© 2026 Healthy Starts For Schools</p>
         </div>
@@ -122,19 +120,27 @@ onClick('contact-footer-link', (e) => {
     openEnquiry();
 });
 
-onClick('get-in-touch-purple', (e) => {
-    e.preventDefault();
-    openEnquiry({
-        name: valueOf('name'),
-        email: valueOf('email'),
-        organisation: valueOf('organisation')
+onClick('story-register', () => openEnquiry({
+    intro: "I'd like to register my interest in Healthy Starts for Schools.",
+    subject: "Register interest with the Health Crew"
+}));
+
+const ctaForm = document.querySelector('.cta-form');
+if (ctaForm) {
+    ctaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        openEnquiry({
+            name: valueOf('name'),
+            email: valueOf('email'),
+            organisation: valueOf('organisation')
+        });
     });
-});
+}
 
 onClick('get-in-touch-nutrition', (e) => {
     e.preventDefault();
     openEnquiry({
-        intro: "I'd like to reach out to the health squad for some more information on nutrition and research.",
+        intro: "I'd like to reach out to the Health Crew for some more information on nutrition and research.",
         name: valueOf('name'),
         email: valueOf('email'),
         organisation: valueOf('organisation'),
@@ -147,6 +153,6 @@ onClick('register-your-interest', () => openEnquiry({
 }));
 
 onClick('invite-us-to-your-school', () => openEnquiry({
-    intro: "I'd like to invite the Health Squad to our school.",
+    intro: "I'd like to invite the Health Crew to our school.",
     subject: "School invitation enquiry"
 }));

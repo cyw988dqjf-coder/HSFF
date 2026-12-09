@@ -1,5 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400..700&family=Fredoka:wght@300..700&display=swap');
+
 :root{
-    --green-primary:#00A651;
+    /* Fonts */
+    --font-heading:'Fredoka', Arial, Helvetica, sans-serif;
+    --font-body:'Arimo', Arial, Helvetica, sans-serif;
+
+    /* Weights */
+    --weight-heading:570;
+    --weight-heading-strong:530;
+    --weight-soft-bold:560;
+    --weight-body:400;
+
+    /* Sizes */
+    --size-section-title:clamp(1.4rem, 2.6vw, 2rem);
+    --size-subtitle:clamp(1rem, 1.5vw, 1.15rem);
+    --size-body:clamp(0.9rem, 1.2vw, 1rem);
+    --size-link:1rem;
+
+    /* Line heights */
+    --line-section-title:1.2;
+    --line-body:1.45;
+	
+	/* Colours */
+	--green-primary:#00A651;
     --green-dark:#008948;
     --green-light:#7AC943;
     --blue-primary:#183B82;
@@ -20,7 +43,7 @@
 }
 
 body{
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:var(--font-body);
     background:var(--offwhite);
     line-height:1.6;
     color:#333;
@@ -425,7 +448,7 @@ footer{
 
 .hero-text{
     display:block;
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:bolder;
     font-size:clamp(1.5rem, 3vw, 2.8rem);
     line-height:1.15;text-align:center;
@@ -507,7 +530,7 @@ footer{
 }
 
 .mission-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.4rem, 2.6vw, 2rem);
     color:var(--blue-primary);
@@ -520,9 +543,9 @@ footer{
 }
 
 .mission-subtitle{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
-    font-size:clamp(1.1rem, 2.4vw, 1.9rem);
+    font-size:clamp(1.1rem, 2.4vw, 1.5rem);
     line-height:1.3;
     color:var(--blue-primary);
     max-width:32em;
@@ -572,7 +595,7 @@ footer{
 }
 
 .hiw-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.6rem, 3vw, 2.4rem);
     color:var(--blue-primary);
@@ -608,7 +631,7 @@ footer{
 }
 
 .hiw-text h3{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1rem, 1.5vw, 1.2rem);
     line-height:1.2;
@@ -691,7 +714,7 @@ footer{
 }
 
 .research-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.5rem, 3vw, 2.4rem);
     line-height:1.15;
@@ -748,6 +771,164 @@ footer{
         width:100%;
     }
 }
+
+/* Nutrition Research More page */
+.research-page{
+    color: var(--blue-primary);
+}
+
+.research-page h2{
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    color: var(--blue-primary);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    margin: 24px 0 12px;
+}
+
+.research-page p,
+.research-page li,
+.research-page span{
+    color: var(--blue-primary);
+}
+.research-centres{
+    columns:2;
+    column-gap:50px;
+}
+
+.research-centres div{
+    break-inside:avoid;
+    margin-bottom:8px;
+    color:var(--blue-primary);
+    line-height:1.5;
+    padding-left:18px;
+    position:relative;
+}
+
+.research-centres div::before{
+    content:"•";
+    position:absolute;
+    left:0;
+    color:#de808f;
+    font-weight:bold;
+}
+.research-intro{
+    color:var(--blue-primary);
+    font-size:1rem;
+    line-height:1.7;
+    margin-bottom:30px;
+    max-width:900px;
+}
+
+@media (max-width:768px){
+    .research-centres{
+        columns:1;
+    }
+}
+.references-card::before{
+    content:"+";
+    position:absolute;
+    top:5px;
+    left:25px;
+    font-size:6rem;
+    line-height:1;
+    color:#de808f;
+    opacity:0.25;
+    font-weight:400;
+}
+
+.references-card::after{
+    content:"+";
+    position:absolute;
+    bottom:20px;
+    right:30px;
+    font-size:10rem;
+    line-height:0.8;
+    color:#de808f;
+    opacity:0.25;
+    font-weight:400;
+}
+.research-card{
+    background:#f7ecee;
+    border:1px solid #e5bec7;
+    border-radius:16px;
+    padding:35px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:40px;
+}
+
+.research-divider{
+    height:2px;
+    background:#d986a0;
+    margin:12px 0 30px;
+}
+
+.reference-list{
+    margin:0;
+    padding-left:55px;
+    list-style:none;
+    columns:2;
+    column-gap:50px;
+}
+
+.reference-list li{
+    color:var(--blue-primary);
+    line-height:1.55;
+    margin-bottom:6px;
+    break-inside:avoid;
+    font-size:0.95rem;
+}
+
+.research-card::before{
+    content:"+";
+    position:absolute;
+    top:20px;
+    left:25px;
+    font-size:4.5rem;
+    color:#de808f;
+    opacity:0.25;
+    font-weight:400;
+    line-height:1;
+}
+
+.research-card::after{
+    content:"+";
+    position:absolute;
+    bottom:25px;
+    right:25px;
+    font-size:10rem;
+    color:#de808f;
+    opacity:0.25;
+    font-weight:400;
+    line-height:0.8;
+}
+
+@media (max-width:768px){
+
+    .reference-list{
+        columns:1;
+        padding-left:20px;
+    }
+
+    .research-card{
+        padding:25px 20px;
+    }
+
+    .research-card::before{
+        display:none;
+    }
+
+    .research-card::after{
+        font-size:6rem;
+    }
+}
+.research-card .hiw-title-row{
+    margin-bottom:18px;
+}
+
+.research-card .team-title{
+    margin:0;
+}
 /* ---------- Meet the team + FAQs ---------- */
 
 .tf{
@@ -800,7 +981,7 @@ footer{
 }
 
 .tf-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.3rem, 2.2vw, 1.8rem);
     line-height:1.2;
@@ -873,7 +1054,7 @@ footer{
     align-items:center;
     gap:10px;
     margin-bottom:14px;
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.2rem, 2.2vw, 1.5rem);
     color:var(--blue-primary);
@@ -941,6 +1122,11 @@ footer{
     color:var(--blue-primary);
     margin-bottom:6px;
 }
+.tf-faq-all{
+    display:inline-block;
+    margin-top:6px;
+    margin-left:4px;
+}
 
 .product-gallery figure{
     margin:0;
@@ -965,7 +1151,7 @@ footer{
     list-style:none;
     position:relative;
     padding:12px 44px 12px 16px;
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(0.9rem, 1.2vw, 1rem);
     color:var(--blue-primary);
@@ -1042,7 +1228,7 @@ footer{
 }
 
 .cta-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.3rem, 2.4vw, 2rem);
     line-height:1.2;
@@ -1214,7 +1400,7 @@ footer{
 }
 
 .team-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.8rem, 4vw, 2.8rem);
     line-height:1.15;
@@ -1272,7 +1458,7 @@ footer{
 }
 
 .team-side h2{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.4rem, 2.4vw, 1.8rem);
     color:var(--blue-primary);
@@ -1340,7 +1526,7 @@ footer{
 .team-quote{
     margin:20px 0 0;
     padding:16px 20px;
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-size:clamp(1rem, 1.6vw, 1.15rem);
     line-height:1.5;
     color:var(--blue-primary);
@@ -1357,7 +1543,7 @@ footer{
 }
 
 .team-cta p{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-size:clamp(1.1rem, 2vw, 1.4rem);
     color:var(--blue-primary);
     margin-bottom:14px;
@@ -1509,7 +1695,7 @@ footer{
 }
 
 .fp-title{
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:400;
     font-size:clamp(1.1rem, 3vw, 1.6rem);
     letter-spacing:0.04em;
@@ -1626,7 +1812,7 @@ footer{
 }
 
 .survey-title{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.3rem, 2.6vw, 1.9rem);
     line-height:1.2;
@@ -1746,7 +1932,7 @@ footer{
 }
 
 .story-head h2{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-weight:600;
     font-size:clamp(1.6rem, 3.4vw, 2.4rem);
     color:var(--blue-primary);
@@ -1828,7 +2014,7 @@ Colours: I estimated the hex values from your image, in order: light pink, hot p
 }
 
 .stat-tiles strong{
-    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-family:var(--font-heading);
     font-size:clamp(1.6rem, 3vw, 2.2rem);
     font-weight:700;
     line-height:1.1;
@@ -1864,4 +2050,70 @@ Colours: I estimated the hex values from your image, in order: light pink, hot p
     height:16px;
     margin:24px 0;
     background:var(--squiggle-thick) no-repeat center / 100% 16px;
+}
+
+/* Section titles: Mission, How it works, Research, Meet Karen */
+.mission-title,
+.hiw-title,
+.research-title,
+.tf-title{
+    font-size:var(--size-section-title);
+    font-weight:var(--weight-heading);
+    line-height:var(--line-section-title);
+}
+
+/* Other headings: weight only (they keep their own sizes) */
+.hiw-text h3,
+.mission-subtitle,
+.cta-title,
+.tf-faq summary,
+.survey-title,
+.story-head h2,
+.team-title,
+.team-side h2,
+.faq-group-title,
+.team-quote,
+.team-cta p{
+    font-weight:var(--weight-heading);
+}
+
+/* Big display text */
+.hero-text,
+.survey-headline,
+.stat-tiles strong,
+.proof-list strong{
+    font-weight:var(--weight-heading-strong);
+}
+
+/* Subtitles */
+.hero-subtext,
+.research-subtitle,
+.tf-subtitle{
+    font-size:var(--size-subtitle);
+    font-weight:var(--weight-soft-bold);
+}
+
+/* Body text */
+.research-body,
+.tf-body,
+.mission-body,
+.hiw-text p{
+    font-size:var(--size-body);
+    font-weight:var(--weight-body);
+    line-height:var(--line-body);
+}
+
+/* Links and buttons */
+.tf-link,
+.tf-faq-all,
+.research-link,
+.green-button,
+.white-button{
+    font-size:var(--size-link);
+    font-weight:var(--weight-soft-bold);
+}
+
+/* Small "More info" pill keeps its own small size */
+.mini-green-button{
+    font-weight:var(--weight-soft-bold);
 }
