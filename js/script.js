@@ -59,7 +59,7 @@ setHTML('header', `
 				<li><a href="howitworks.html">How It <br>Works</a></li>
 				<li><a href="nutritionresearch.html">Nutrition and <br>Research</a></li>
 				<li><a href="faqs.html">FAQs</a></li>
-				<li><a href="team.html">Team</a></li>
+				<li><a href="team.html">Meet the <br>Health Crew</a></li>
             </ul>
         </nav>
         <button class="green-button" id="get-in-touch">Get in <br>touch</button>
