@@ -115,6 +115,8 @@ onClick('get-in-touch', () => openEnquiry());
 
 onClick('team-contact', () => openEnquiry());
 
+onClick('faq-contact', () => openEnquiry());
+
 onClick('contact-footer-link', (e) => {
     e.preventDefault();
     openEnquiry();

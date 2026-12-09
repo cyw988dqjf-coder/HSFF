@@ -853,6 +853,105 @@ footer{
     mix-blend-mode:multiply;
 }
 
+/* ---------- FAQ page ---------- */
+
+.faq-page{
+    max-width:900px;
+}
+
+/* One white card per topic */
+.faq-group{
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    padding:clamp(18px, 3vw, 32px);
+    margin-bottom:clamp(18px, 3vw, 28px);
+}
+
+.faq-group-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-weight:600;
+    font-size:clamp(1.2rem, 2.2vw, 1.5rem);
+    color:var(--blue-primary);
+}
+
+/* Rainbow bar before each topic heading */
+.faq-group-title::before{
+    content:"";
+    width:6px;
+    height:1.1em;
+    border-radius:3px;
+    background:linear-gradient(180deg, #e0457b, #a45bbf, #5b8fc9, #6fbf5a);
+}
+
+/* Bigger, easier-to-read questions than the home page version */
+.faq-page .tf-faq{
+    background:#f6f9f8;
+    border:1px solid #e3ecea;
+    box-shadow:none;
+}
+
+.faq-page .tf-faq[open]{
+    background:#fff;
+    border-color:#6FD3CE;
+}
+
+.faq-page .tf-faq summary{
+    padding:16px 48px 16px 18px;
+    font-size:clamp(1rem, 1.5vw, 1.1rem);
+}
+
+.faq-page .tf-faq p{
+    padding:0 18px 14px;
+    font-size:clamp(0.95rem, 1.4vw, 1.02rem);
+    line-height:1.6;
+    color:#333;
+}
+
+.faq-page .tf-faq a:not(.mini-green-button){
+    color:var(--turquoise-dark);
+    font-weight:700;
+}
+
+.faq-page .tf-faq .team-list{
+    padding:0 18px 12px;
+    margin:0;
+}
+
+/* Product photos */
+.faq-products{
+    text-align:center;
+    margin-bottom:clamp(20px, 3vw, 32px);
+}
+
+.faq-center{
+    justify-content:center;
+    margin-bottom:6px;
+}
+
+.faq-center::before{
+    display:none;
+}
+
+.faq-products > p{
+    color:var(--blue-primary);
+    margin-bottom:6px;
+}
+
+.product-gallery figure{
+    margin:0;
+}
+
+.product-gallery figcaption{
+    margin-top:8px;
+    font-size:clamp(0.8rem, 1.2vw, 0.9rem);
+    font-weight:700;
+    color:var(--blue-primary);
+}
 /* FAQ accordion */
 .tf-faq{
     background:#fff;
