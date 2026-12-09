@@ -1094,37 +1094,191 @@ footer{
 	max-width: 900px;    /* never grow bigger than this */
 	height: auto;        /* keeps the correct proportions */
 }
+/* ---------- Team page ---------- */
 
-.team-member{
+.team-page{
+    max-width:1100px;
+}
+
+/* Heading */
+.team-intro{
+    text-align:center;
+    margin-bottom:clamp(20px, 4vw, 40px);
+}
+
+.team-title-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(8px, 1.5vw, 16px);
+    margin-bottom:8px;
+}
+
+.team-title{
+    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-weight:600;
+    font-size:clamp(1.8rem, 4vw, 2.8rem);
+    line-height:1.15;
+    color:var(--blue-primary);
+    margin:0;
+}
+
+.team-glow{
+    width:clamp(18px, 2.2vw, 30px);
+    height:auto;
+    mix-blend-mode:multiply;
+}
+
+.team-intro p{
+    max-width:42em;
+    margin:0 auto;
+    font-size:clamp(1rem, 1.6vw, 1.15rem);
+    color:var(--blue-primary);
+}
+
+/* Card: photo column + text column */
+.team-card{
+    display:grid;
+    grid-template-columns:clamp(190px, 24%, 260px) 1fr;
+    gap:clamp(20px, 4vw, 48px);
+    align-items:start;
+    padding:clamp(20px, 4vw, 40px);
+    margin-bottom:clamp(20px, 3vw, 32px);
     background:#fff;
-    padding:30px;
-    margin:30px 0;
-    border-radius:12px;
+    border-radius:16px;
     box-shadow:0 2px 10px rgba(0,0,0,0.08);
 }
 
-.team-header{
-    display:flex;
-    gap:20px;
-    align-items:center;
-    margin-bottom:20px;
+.team-side{
+    text-align:center;
 }
 
-.team-header img{
-    width:140px;
-    height:140px;
+/* Rainbow ring around the photo */
+.team-photo-ring{
+    width:clamp(150px, 100%, 220px);
+    aspect-ratio:1 / 1;
+    margin:0 auto 14px;
+    padding:5px;
     border-radius:50%;
+    background:linear-gradient(135deg, #e0457b, #a45bbf, #5b8fc9, #6fbf5a);
+}
+
+.team-photo-ring img{
+    display:block;
+    width:100%;
+    height:100%;
     object-fit:cover;
+    border-radius:50%;
+    border:4px solid #fff;
+}
+
+.team-side h2{
+    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-weight:600;
+    font-size:clamp(1.4rem, 2.4vw, 1.8rem);
+    color:var(--blue-primary);
+    margin-bottom:4px;
 }
 
 .team-role{
-    color:var(--green-primary);	
+    display:inline-block;
+    padding:4px 14px;
+    font-size:0.85rem;
+    font-weight:700;
+    line-height:1.3;
+    color:var(--turquoise-dark);
+    background:#eef5f2;
+    border-radius:20px;
+}
+
+/* Text column */
+.team-body{
+    color:#333;
+}
+
+.team-body p{
+    margin-bottom:14px;
+    line-height:1.6;
+}
+
+.team-lead{
+    font-size:clamp(1.05rem, 1.7vw, 1.2rem);
+    font-weight:700;
+    color:var(--blue-primary);
+}
+
+/* Tick bullets */
+.team-list{
+    list-style:none;
+    margin:6px 0 18px;
+}
+
+.team-list li{
+    position:relative;
+    padding-left:30px;
+    margin-bottom:10px;
+    line-height:1.5;
+}
+
+.team-list li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    top:1px;
+    width:20px;
+    height:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.75rem;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg, #0f8f96, #00c56f);
+    border-radius:50%;
+}
+
+/* Pull quote */
+.team-quote{
+    margin:20px 0 0;
+    padding:16px 20px;
+    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-size:clamp(1rem, 1.6vw, 1.15rem);
+    line-height:1.5;
+    color:var(--blue-primary);
+    background:#eef5f2;
+    border-left:5px solid;
+    border-image:linear-gradient(180deg, #e0457b, #a45bbf, #5b8fc9, #6fbf5a) 1;
+    border-radius:0 12px 12px 0;
+}
+
+/* Closing call to action */
+.team-cta{
+    text-align:center;
+    padding:clamp(16px, 3vw, 28px) 0 0;
+}
+
+.team-cta p{
+    font-family:'Fredoka', Arial, Helvetica, sans-serif;
+    font-size:clamp(1.1rem, 2vw, 1.4rem);
+    color:var(--blue-primary);
+    margin-bottom:14px;
+}
+
+/* Phones and small tablets: photo on top, text below */
+@media (max-width:760px){
+    .team-card{
+        grid-template-columns:1fr;
+    }
+
+    .team-photo-ring{
+        width:170px;
+    }
 }
 .header-container{
     gap:20px;
 }
 .width90pc{
-	width:90%
+	width:90%;
 }
 .nav-links{
     align-items:center;                 /* centres 1-line and 2-line links on the same midline */
@@ -1528,7 +1682,7 @@ Colours: I estimated the hex values from your image, in order: light pink, hot p
 
 .story-row + .story-row{
     border-top:none;                                 /* removes the old plain line */
-    background:var(--squiggle) no-repeat top center / 100% 5px;
+    background:var(--squiggle) no-repeat top center / 100% 12px;
 }
 
 /* Flip every second row: photo left, text right */
@@ -1584,6 +1738,8 @@ Colours: I estimated the hex values from your image, in order: light pink, hot p
 
 /* Closing call to action */
 .story-cta{
+    text-align:center;
+    padding-top:clamp(20px, 3vw, 32px);
     border-top:none;
     background:var(--squiggle) no-repeat top center / 100% 12px;
 }
